@@ -1066,7 +1066,7 @@ a.sol-item:hover .price-pkg{transform:scale(1.08)}
 
 /* Pricing: three tabs. Cards keep their look with a smaller icon, a short line under the name and the
    "Everything in ..." line in bold. Advertising adds a currency choice and what every Grow plan includes. */
-#pricing .pricing-tabs{display:flex;width:max-content;max-width:100%;gap:4px;margin:34px 0 0;padding:5px;border-radius:999px;background:#f2f2f3;overflow-x:auto;scrollbar-width:none}
+#pricing .pricing-tabs{display:flex;width:max-content;max-width:100%;gap:4px;margin:34px 0 0;padding:5px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #0c0c0e14,0 6px 18px -10px #0c0c0e40;overflow-x:auto;scrollbar-width:none}
 #pricing .pricing-tabs [role=tab]{flex:none;padding:11px 22px;border-radius:999px;background:transparent;color:#55555a;font-size:14.5px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
 #pricing .pricing-tabs [role=tab]:hover{color:var(--ink)}
 #pricing .pricing-tabs [aria-selected=true]{background:var(--ink);color:#fff}
