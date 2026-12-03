@@ -926,7 +926,7 @@ a.sol-item:hover .sol-pkg{transform:scale(1.08)}
 }
 @media(min-width:801px) and (max-width:1180px){
  .footer-brand{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end}
- .footer-app{grid-column:2;grid-row:1/span 2;margin-top:0}
+ .footer-stores{grid-column:2;grid-row:1/span 2;margin-top:0}
 }
 @media(max-width:900px){
  .footer-contact ul{grid-template-columns:1fr}
@@ -1095,3 +1095,10 @@ a.sol-item:hover .price-pkg{transform:scale(1.08)}
 @media(max-width:1050px){#pricing .grow-only{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#pricing .pricing-cards.is-four{column-gap:26px}}
 @media(max-width:600px){#pricing .pricing-cards.is-four,#pricing .grow-only{grid-template-columns:1fr}#pricing .pricing-cards{margin-top:30px}#pricing .pricing-tabs{width:100%}#pricing .pricing-tabs [role=tab]{flex:1 1 auto;padding:10px 8px;font-size:13px}#pricing .pricing-for{min-height:0}#pricing .is-four .pricing-card h3{font-size:28px}}
+/* Footer: the three app stores as small outlined links on the dark footer (replaced the "Install the BlinQ app" box) */
+.footer-stores{margin-top:28px}
+.footer-stores p{margin:0 0 12px;color:#a8a8ad;font-size:13px}
+.footer-stores ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.footer-stores a{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 10px;border:1px solid #ffffff26;border-radius:10px;color:#fff;font-size:13px;font-weight:550;white-space:nowrap;transition:border-color .2s,background-color .2s}
+.footer-stores a:hover{border-color:#ffffff66;background:#ffffff0f}
+.footer-stores svg{flex:none;width:16px;height:16px;fill:currentColor}
