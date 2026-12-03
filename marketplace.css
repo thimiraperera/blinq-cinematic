@@ -44,15 +44,15 @@
 .mk-float-bottom{right:20px;bottom:20px}
 .mk-float-tick{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff}
 .mk-float-tick svg{width:18px;height:18px}
-.mk-type-tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 0;text-align:left}
-.mk-type-tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:start;width:100%;padding:20px;border:1px solid #e4e4e7;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .25s,transform .25s}
+.mk-type-tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:24px 0 0;text-align:left}
+.mk-type-tile{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-content:start;width:100%;padding:18px;border:1px solid #e4e4e7;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .25s,transform .25s}
 .mk-type-tile:hover{border-color:#cfcfd4;box-shadow:0 18px 40px -24px #0c0c0e59;transform:translateY(-2px)}
 .mk-type-tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.mk-type-icon{display:grid;place-items:center;grid-row:span 3;width:44px;height:44px;border-radius:12px;background:#fdeced;color:var(--red)}
+.mk-type-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;border-radius:12px;background:#fdeced;color:var(--red)}
 .mk-type-icon svg{width:22px;height:22px}
 .mk-type-tile b{font-size:16px;font-weight:600;line-height:1.35}
 .mk-type-n{color:#8a8a90;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
-.mk-type-tile small{margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.mk-type-tile small{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.45}
 
 /* The directory: a labelled search panel, business type chips with sorting, then the cards */
 .mk-directory{padding:84px var(--gutter-wide) 96px}
@@ -341,7 +341,7 @@
  .pf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1100px){
- .mk-type-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mk-type-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:900px){
  .mk-hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:48px var(--gutter-wide) 56px}
@@ -398,6 +398,7 @@
  .pj-top .booking-close{background:#ffffffe6;box-shadow:0 6px 18px -8px #0009}
  .pj-shell{max-height:100svh;height:100svh}
 }
+@media(max-width:640px){.mk-type-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  .mk-grid{grid-template-columns:minmax(0,1fr)}
  .mk-results-tools{width:100%;justify-content:space-between}

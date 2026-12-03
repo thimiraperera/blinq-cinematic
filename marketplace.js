@@ -43,12 +43,12 @@
    cards.forEach(c=>{
     const show=(type==='all'||c.dataset.type===type)&&(!state.value||c.dataset.state===state.value)
      &&(!product.value||c.dataset.products.split(' ').includes(product.value))
-     &&(!service.value||c.dataset.service===service.value)&&words.every(w=>has(c.dataset.text,w));
+     &&words.every(w=>has(c.dataset.text,w));
     c.hidden=!show;if(show)n++;
    });
    count.textContent=n===1?'1 business':n+' businesses';
    empty.hidden=n>0;
-   clear.hidden=!(type!=='all'||state.value||product.value||service.value||words.length);
+   clear.hidden=!(type!=='all'||state.value||product.value||words.length);
   };
   const SORTS={
    order:(a,b)=>a.dataset.order-b.dataset.order,
@@ -61,12 +61,14 @@
    type=t;
    typeBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===t)));
    tiles.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===t)));
+   service.value=t==='all'?'':t;   // the Service filter lists the same six business types
   };
   const toResults=()=>$('#businesses').scrollIntoView({behavior:reduce.matches?'auto':'smooth'});
   const reset=()=>{q.value='';[product,service,state].forEach(s=>s.value='');pick('all');apply()};
   typeBtns.forEach(b=>b.addEventListener('click',()=>{pick(b.dataset.type);apply()}));
   tiles.forEach(b=>b.addEventListener('click',()=>{pick(b.getAttribute('aria-pressed')==='true'?'all':b.dataset.type);apply();toResults()}));
-  q.addEventListener('input',apply);[product,service,state].forEach(s=>s.addEventListener('change',apply));
+  q.addEventListener('input',apply);[product,state].forEach(s=>s.addEventListener('change',apply));
+  service.addEventListener('change',()=>{pick(service.value||'all');apply()});
   sort.addEventListener('change',order);
   $('.mk-filters').addEventListener('submit',e=>{e.preventDefault();apply();count.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'})});
   clear.addEventListener('click',reset);$('.mk-clear-all').addEventListener('click',reset);
@@ -75,6 +77,7 @@
   if(params.get('q'))q.value=params.get('q');
   for(const [key,box] of [['product',product],['service',service],['state',state]])
    if([...box.options].some(o=>o.value&&o.value===params.get(key)))box.value=params.get(key);
+  if(service.value)pick(service.value);
   apply();
  }
 

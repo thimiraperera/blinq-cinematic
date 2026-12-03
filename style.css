@@ -769,8 +769,8 @@ dialog.is-closing{pointer-events:none}
 :root{--gutter-ratio:.07;--gutter:calc(min(100%,var(--site-max-width))*var(--gutter-ratio));--gutter-wide:calc((100% - min(100%,var(--site-max-width)))/2 + min(100%,var(--site-max-width))*var(--gutter-ratio))}
 @media(max-width:800px){:root{--gutter-ratio:.06}}
 .header-inner{padding-inline:var(--gutter)}
-header .logo{display:block;width:auto;height:46px;object-position:left center}
-@media(max-width:800px){header .logo{height:42px}}
+header .logo{display:block;width:auto;height:56px;object-position:left center}
+@media(max-width:800px){header .logo{height:48px}}
 header nav a,header nav button,.utilities .login{padding-inline:var(--nav-pad,18px);white-space:nowrap}
 @media(min-width:801px){.utilities .login{margin-right:calc(var(--nav-pad,18px)*-1)}}
 @media(min-width:801px) and (max-width:1100px){:root{--nav-pad:12px}header nav{gap:2px}}
@@ -1051,3 +1051,47 @@ a.sol-item.sol-other small{color:#b3141a}
 /* Industries menu and popup: a trade that has its own page is a link */
 .ind-col li a.ind-page{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#d4d4d8;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
 .ind-col li a.ind-page:hover{color:var(--red);text-decoration-color:currentColor}
+/* Pricing menu: three columns (Software / App, eCommerce, Advertising), each plan with its icon from the
+   pricing section and a short price line. Every link opens the matching pricing tab. */
+#pricing-menu .res-panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.price-list{display:grid;gap:4px}
+.res-col .price-list li+li{margin-top:0}
+.price-pkg{display:block;width:30px;height:30px;background:url(assets/pricing-icons.webp) var(--pkg,0 0)/300% 200% no-repeat;transition:transform .25s}
+.price-pkg.is-grow{background-image:url(assets/pricing-icons-grow.webp);background-size:300% 100%}
+a.sol-item:hover .price-pkg{transform:scale(1.08)}
+.res-col a.price-all{display:inline-flex;gap:8px;margin-top:12px;color:var(--ink);font-size:14px;font-weight:600}
+.res-col a.price-all svg{width:16px;height:16px;color:var(--red);transition:transform .2s}
+.res-col a.price-all:hover svg{color:var(--red);transform:translateX(3px)}
+@media(min-width:801px) and (max-width:1180px){#pricing-menu .res-panel{gap:28px}}
+
+/* Pricing: three tabs. Cards keep their look with a smaller icon, a short line under the name and the
+   "Everything in ..." line in bold. Advertising adds a currency choice and what every Grow plan includes. */
+#pricing .pricing-tabs{display:flex;width:max-content;max-width:100%;gap:4px;margin:34px 0 0;padding:5px;border-radius:999px;background:#f2f2f3;overflow-x:auto;scrollbar-width:none}
+#pricing .pricing-tabs [role=tab]{flex:none;padding:11px 22px;border-radius:999px;background:transparent;color:#55555a;font-size:14.5px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+#pricing .pricing-tabs [role=tab]:hover{color:var(--ink)}
+#pricing .pricing-tabs [aria-selected=true]{background:var(--ink);color:#fff}
+#pricing .pricing-panel{outline:0}
+#pricing .pricing-panel:focus-visible{outline:2px solid var(--red);outline-offset:10px;border-radius:4px}
+#pricing .pricing-panel>.pricing-terms{margin-top:24px}
+#pricing .pricing-cards{margin-top:40px}
+#pricing .pricing-cards.is-four{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:36px}
+#pricing .pricing-icon{width:48px;height:48px;margin-bottom:18px}
+#pricing .pricing-icon.is-grow img{height:100%}
+#pricing .pricing-card h3{margin-bottom:8px;min-height:0}
+#pricing .is-four .pricing-card h3{font-size:25px}
+#pricing .pricing-for{margin:0 0 24px;min-height:42px;color:var(--muted);font-size:13.5px;line-height:1.55}
+#pricing .pricing-features li.is-lead{color:var(--ink);font-weight:600}
+#pricing .pricing-billed{font-size:15px;line-height:1.8;margin:22px 0 8px;color:var(--muted)}
+#pricing .pricing-billed strong{color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}
+#pricing .pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px 48px;flex-wrap:wrap;margin-top:34px}
+#pricing .pricing-head h3{margin:0 0 10px;font-size:26px;font-weight:600;letter-spacing:-.8px;line-height:1.2}
+#pricing .pricing-head p{margin:0;max-width:660px;color:var(--muted);font-size:15px;line-height:1.65}
+#pricing .grow-currency{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+#pricing .grow-only{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin:0 0 34px;padding:30px 0 0;border-top:1px solid #e0e0e0}
+#pricing .grow-only-title{grid-column:1/-1;margin:0;color:var(--ink);font-size:13px;font-weight:600}
+#pricing .grow-only b{display:block;margin-bottom:6px;font-size:15px;font-weight:600}
+#pricing .grow-only p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:1180px){#pricing .pricing-cards.is-four{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+@media(max-width:1050px){#pricing .grow-only{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#pricing .pricing-cards.is-four{column-gap:26px}}
+@media(max-width:600px){#pricing .pricing-cards.is-four,#pricing .grow-only{grid-template-columns:1fr}#pricing .pricing-cards{margin-top:30px}#pricing .pricing-tabs{width:100%}#pricing .pricing-tabs [role=tab]{flex:1 1 auto;padding:10px 8px;font-size:13px}#pricing .pricing-for{min-height:0}#pricing .is-four .pricing-card h3{font-size:28px}}

@@ -519,7 +519,7 @@ function dragRow(track,{stops,loop,step,onGrab,onRelease}){
   '.people-wall>*','.people-card',
   '.stories .section-heading>div>*','.testimonial-carousel','.stories-walkthrough',
   '.growth>div:first-child>*','.growth-visual',
-  '.plans>:not(.pricing-cards)','.pricing-card',
+  '.plans>:not(.pricing-panel)','.pricing-panel>:not(.pricing-cards)','.pricing-card',
   '.faq>*',
   '.integration-heading>*','.integration-wall',
   '.blog-head>*','.blog-card','.blog-all',
@@ -538,4 +538,51 @@ function dragRow(track,{stops,loop,step,onGrab,onRelease}){
    });
  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
  items.forEach(el=>{el.classList.add('reveal');if(el.matches(media))el.classList.add('reveal-media');io.observe(el)});
+})();
+/* Pricing tabs: Software / App, eCommerce and Advertising. Arrow keys move between tabs. Links to
+   #pricing-software, #pricing-ecommerce or #pricing-advertising (the Pricing menu, or index.html#... from
+   other pages) open that tab and bring the pricing section into view. The currency choice updates the
+   Grow prices, the setup fee and the ad spend limit. */
+(function(){
+ const tabs=$$('.pricing-tabs [role=tab]');
+ if(!tabs.length)return;
+ const select=(tab,focus)=>{
+  tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);on?t.removeAttribute('tabindex'):t.tabIndex=-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});
+  if(focus)tab.focus();
+ };
+ tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>select(t));
+  t.addEventListener('keydown',e=>{
+   const n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+   if(n<0)return;e.preventDefault();select(tabs[n],true);
+  });
+ });
+ const open=(id,instant)=>{
+  const t=tabs.find(x=>x.getAttribute('aria-controls')===id);
+  if(!t)return false;
+  select(t);const sec=$('#pricing');sec.scrollIntoView({behavior:instant?'instant':'smooth',block:'start'});
+  // pictures that load on the way down can move the section: when the scroll stops, finish the move (twice at most)
+  if(!instant){let tries=2;const fix=()=>{const off=sec.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0);
+   if(Math.abs(off)>4&&tries--)sec.scrollIntoView({behavior:'smooth',block:'start'});else removeEventListener('scrollend',fix)};addEventListener('scrollend',fix)}
+  return true;
+ };
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href*="#pricing-"]');
+  if(!a||a.origin!==location.origin||a.pathname!==location.pathname)return;
+  const id=a.hash.slice(1);
+  if(!tabs.some(x=>x.getAttribute('aria-controls')===id))return;
+  e.preventDefault();history.pushState(null,'','#'+id);open(id);
+ });
+ addEventListener('hashchange',()=>open(location.hash.slice(1)));
+ if(open(location.hash.slice(1),true)){
+  // pictures and fonts above can still change the page height after load: settle again unless the visitor has scrolled
+  let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>moved=true,{once:true,passive:true}));
+  const again=()=>{if(!moved)$('#pricing').scrollIntoView({behavior:'instant',block:'start'})};
+  addEventListener('load',()=>{again();setTimeout(again,500);setTimeout(again,1500)},{once:true});
+ }
+ const currency=$('#grow-currency');
+ if(!currency)return;
+ const prices={aud:['$790','$1,690','$2,990','$990','$5,000'],nzd:['$850','$1,790','$3,190','$1,050','$5,000'],
+  gbp:['\u00a3399','\u00a3849','\u00a31,490','\u00a3499','\u00a32,500'],usd:['$549','$1,149','$1,990','$690','$3,500']};
+ currency.addEventListener('change',()=>{const p=prices[currency.value];$$('[data-grow]').forEach(el=>{el.textContent=p[el.dataset.grow]})});
 })();
