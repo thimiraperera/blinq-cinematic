@@ -82,7 +82,8 @@ const officePhone=()=>({au:['+61388444864','+61 3 8844 4864'],uk:['+441173257254
  };
  const clearFrame=()=>{box.querySelector('iframe')?.remove()};
  const label=(mins,training)=>{dialog.querySelector('.booking-duration').textContent=mins+' minutes';dialog.querySelector('#booking-title').textContent=training?'Book a training session':'Book a personalised demo'};
- const open=()=>{
+ const open=email=>{
+  dialog.dataset.email=typeof email==='string'?email:'';
   closeMenus();
   $$('dialog[open]').forEach(d=>{if(d!==dialog)d.close()});
   clearFrame();show(1);label(30);
@@ -98,7 +99,7 @@ const officePhone=()=>({au:['+61388444864','+61 3 8844 4864'],uk:['+441173257254
   clearFrame();loading.hidden=false;
   const frame=document.createElement('iframe');
   frame.title='Choose a time with the BlinQ team';
-  frame.src='https://calendly.com/blinq/'+button.dataset.slug+'?'+new URLSearchParams({embed_domain:location.host||'blinq.com.au',embed_type:'Inline',hide_gdpr_banner:'1',hide_event_type_details:'1',hide_landing_page_details:'1',primary_color:'de161d',text_color:'0c0c0e',background_color:'ffffff'});
+  frame.src='https://calendly.com/blinq/'+button.dataset.slug+'?'+new URLSearchParams({embed_domain:location.host||'blinq.com.au',embed_type:'Inline',hide_gdpr_banner:'1',hide_event_type_details:'1',hide_landing_page_details:'1',primary_color:'de161d',text_color:'0c0c0e',background_color:'ffffff',...(dialog.dataset.email?{email:dialog.dataset.email}:{})});
   frame.addEventListener('load',()=>{loading.hidden=true});
   box.append(frame);show(2);
  };
@@ -118,6 +119,7 @@ const officePhone=()=>({au:['+61388444864','+61 3 8844 4864'],uk:['+441173257254
   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
   e.preventDefault();open();
  });
+ window.openBooking=open;   // the email forms on the home page open it with the address filled in
 })();
 
 /* Contact popup, opened from "Contact us" in the menus. The browser checks the fields before sending.

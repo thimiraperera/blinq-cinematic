@@ -100,14 +100,14 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion)setTimeout(step,650);
 })();
 
-/* Trial forms. Template only: the real signup runs on blinq.com.au, so this checks the address and
-   goes to its pricing page. The address is not sent or stored. Connect the signup endpoint in production. */
+/* Email forms (hero and closing card). There is no free trial: the form checks the address and opens the
+   booking popup with it filled in, so the visitor books a demo. The address is not stored here. */
 $$('.trial-form').forEach(form=>{
  const input=form.querySelector('input'),error=form.nextElementSibling;
  form.addEventListener('submit',e=>{
   e.preventDefault();
-  if(!input.value.trim()||!input.checkValidity()){error.textContent='Enter your email address to start the trial.';input.focus();return}
-  error.textContent='';location.href=form.action;
+  if(!input.value.trim()||!input.checkValidity()){error.textContent='Enter your email address to book a demo.';input.focus();return}
+  error.textContent='';window.openBooking?openBooking(input.value.trim()):location.href=form.action;
  });
  input.addEventListener('input',()=>{error.textContent=''});
 });
