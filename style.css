@@ -1066,11 +1066,8 @@ a.sol-item:hover .price-pkg{transform:scale(1.08)}
 /* Pricing menu: each category sits on its own grey card, a shade darker from left to right */
 @media(min-width:801px){
 #pricing-menu .res-panel{gap:14px;padding:16px}
-#pricing-menu .res-col{display:flex;flex-direction:column;align-items:flex-start;padding:26px 24px 24px;border-radius:14px;background:var(--shade)}
+#pricing-menu .res-col{display:flex;flex-direction:column;align-items:flex-start;padding:26px 24px 24px;border-radius:14px;background:#f7f7f8}
 #pricing-menu .price-list{align-self:stretch}
-#pricing-menu .res-col:nth-child(1){--shade:#f7f7f8}
-#pricing-menu .res-col:nth-child(2){--shade:#f0f0f2}
-#pricing-menu .res-col:nth-child(3){--shade:#e8e8eb}
 #pricing-menu .res-heading{color:#6e6e73;font-weight:600}
 #pricing-menu .res-col a{margin-left:-10px;padding:10px}
 #pricing-menu .res-col a:hover{background:#ffffffb3}
